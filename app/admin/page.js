@@ -11,14 +11,17 @@ export default async function AdminPage() {
   if (!user) redirect('/login');
   if (user.role !== 'admin') redirect(homePathForRole(user.role));
 
-  const courses = await listAllCourses();
-  const rawLeaves = await listAllLeaves();
-  const tickets = await listAllTickets();
+  const [courses, rawLeaves, tickets] = await Promise.all([
+    listAllCourses(),
+    listAllLeaves(),
+    listAllTickets(),
+  ]);
 
+  const courseById = new Map(courses.map((c) => [c.id, c]));
   const leaves = await Promise.all(
     rawLeaves.map(async (l) => {
-      const course = await getCourse(l.courseId);
-      const student = await getUserById(l.studentId);
+      const course = courseById.get(l.courseId) || l.course || (await getCourse(l.courseId));
+      const student = l.student || (await getUserById(l.studentId));
       return {
         ...l,
         courseName: course ? `${course.code} ${course.name}` : '-',
