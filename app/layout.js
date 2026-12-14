@@ -3,6 +3,17 @@ import './globals.css';
 export const metadata = {
   title: 'ระบบบริหารจัดการการลาเรียนออนไลน์ | BUU Take A Leave',
   description: 'ระบบบริหารจัดการการลาเรียนออนไลน์ มหาวิทยาลัยบูรพา',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'BUU Leave',
+  },
+  icons: {
+    icon: '/icons/icon-192.png',
+    apple: [
+      { url: '/icons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
   openGraph: {
     title: 'ระบบบริหารจัดการการลาเรียนออนไลน์ | BUU Take A Leave',
     description: 'ระบบบริหารจัดการการลาเรียนออนไลน์ มหาวิทยาลัยบูรพา',
